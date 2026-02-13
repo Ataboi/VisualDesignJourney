@@ -1,0 +1,9 @@
+<% if (ads && ads[location]) { %>
+    <div class="ad-container my-5 py-4 border-top border-bottom border-black bg-light text-center">
+        <span class="d-block text-secondary text-uppercase small mb-2"
+            style="font-size: 0.6rem; letter-spacing: 0.1em;">Sponsor</span>
+        <div class="ad-content">
+            <%- ads[location] %>
+        </div>
+    </div>
+    <% } %>

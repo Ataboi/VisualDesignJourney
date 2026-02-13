@@ -1,0 +1,180 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row g-0" style="height: calc(100vh - 80px); overflow: hidden;">
+        <!-- Chat List (Sidebar) -->
+        <div class="col-md-4 border-end border-black h-100 d-flex flex-column">
+            <div class="p-4 border-bottom border-black bg-white">
+                <h2 class="h4 fw-bold text-uppercase m-0">Messages</h2>
+            </div>
+
+            <div class="flex-grow-1 overflow-auto">
+                <% if(chats && chats.length> 0) { %>
+                    <% chats.forEach(chat=> { %>
+                        <% const otherUser=chat.otherUsers[0]; const isActive=activeChat && activeChat.id===chat.id; %>
+                            <a href="/chat/<%= chat.id %>" class="text-decoration-none text-black">
+                                <div
+                                    class="p-4 border-bottom border-black <%= isActive ? 'bg-black text-white' : 'hover-bg-light' %>">
+                                    <div class="d-flex align-items-center justify-content-between mb-2">
+                                        <span class="fw-bold text-uppercase">
+                                            <%= otherUser.username %>
+                                        </span>
+                                        <small class="<%= isActive ? 'text-white-50' : 'text-secondary' %>">
+                                            <%= new Date(chat.last_message_at).toLocaleDateString() %>
+                                        </small>
+                                    </div>
+                                    <p
+                                        class="m-0 text-truncate small <%= isActive ? 'text-white-50' : 'text-secondary' %>">
+                                        <%= chat.last_message || 'Start a conversation...' %>
+                                    </p>
+                                </div>
+                            </a>
+                            <% }); %>
+                                <% } else { %>
+                                    <div class="p-5 text-center text-secondary">
+                                        <p>No active conversations.</p>
+                                    </div>
+                                    <% } %>
+            </div>
+        </div>
+
+        <!-- Active Conversation -->
+        <div class="col-md-8 h-100 d-flex flex-column bg-white">
+            <% if(activeChat) { %>
+                <% const chatPartner=activeChat.otherUsers[0]; %>
+
+                    <!-- Chat Header -->
+                    <div class="p-4 border-bottom border-black d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <img src="<%= chatPartner.avatar %>" class="rounded-circle border border-black me-3"
+                                width="40" height="40">
+                            <div>
+                                <h3 class="h5 fw-bold text-uppercase m-0">
+                                    <%= chatPartner.username %>
+                                </h3>
+                                <small class="text-secondary text-uppercase">
+                                    <%= chatPartner.title %>
+                                </small>
+                            </div>
+                        </div>
+                        <a href="/user/<%= chatPartner.id %>"
+                            class="btn btn-outline-black btn-sm rounded-0 text-uppercase fw-bold">View Profile</a>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div id="messages-container" class="flex-grow-1 overflow-auto p-4 d-flex flex-column gap-3">
+                        <% if(messages && messages.length> 0) { %>
+                            <% messages.forEach(msg=> { %>
+                                <% const isMe=msg.senderId===user.id; %>
+                                    <div class="d-flex <%= isMe ? 'justify-content-end' : 'justify-content-start' %>">
+                                        <div style="max-width: 70%;">
+                                            <% if(!isMe) { %>
+                                                <span class="d-block small text-secondary text-uppercase mb-1">
+                                                    <%= msg.sender.username %>
+                                                </span>
+                                                <% } %>
+                                                    <div
+                                                        class="p-3 <%= isMe ? 'bg-black text-white' : 'bg-light border border-black' %> rounded-0">
+                                                        <p class="m-0" style="white-space: pre-wrap;">
+                                                            <%= msg.content %>
+                                                        </p>
+                                                    </div>
+                                                    <small
+                                                        class="text-secondary d-block mt-1 <%= isMe ? 'text-end' : '' %>"
+                                                        style="font-size: 0.7rem;">
+                                                        <%= new Date(msg.createdAt).toLocaleTimeString([],
+                                                            {hour: '2-digit' , minute:'2-digit'}) %>
+                                                    </small>
+                                        </div>
+                                    </div>
+                                    <% }); %>
+                                        <% } else { %>
+                                            <div class="text-center mt-5 text-secondary">
+                                                <p class="text-uppercase small">This is the start of your conversation
+                                                    with <%= chatPartner.username %>.</p>
+                                            </div>
+                                            <% } %>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="p-4 border-top border-black bg-light">
+                        <form id="chat-form" class="d-flex gap-3">
+                            <input type="text" id="message-input"
+                                class="form-control rounded-0 border-2 border-black p-3 bg-white"
+                                placeholder="Type a message..." autocomplete="off">
+                            <button type="submit"
+                                class="btn btn-black rounded-0 text-uppercase fw-bold px-4">Send</button>
+                        </form>
+                    </div>
+
+                    <!-- Socket.io Logic -->
+                    <script>
+                        const socket = io();
+                        const roomId = '<%= activeChat.id %>';
+                        const userId = '<%= user.id %>';
+                        const messagesContainer = document.getElementById('messages-container');
+                        const chatForm = document.getElementById('chat-form');
+                        const messageInput = document.getElementById('message-input');
+
+                        // Join Room
+                        socket.emit('join_room', roomId);
+
+                        // Scroll to bottom
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+                        // Send Message
+                        chatForm.addEventListener('submit', (e) => {
+                            e.preventDefault();
+                            const content = messageInput.value.trim();
+                            if (content) {
+                                socket.emit('send_message', {
+                                    roomId,
+                                    senderId: userId,
+                                    content
+                                });
+                                messageInput.value = '';
+                            }
+                        });
+
+                        // Receive Message
+                        socket.on('receive_message', (msg) => {
+                            const isMe = msg.senderId == userId;
+                            const align = isMe ? 'justify-content-end' : 'justify-content-start';
+                            const bgClass = isMe ? 'bg-black text-white' : 'bg-light border border-black';
+                            const senderName = isMe ? '' : `<span class="d-block small text-secondary text-uppercase mb-1">${msg.sender.username}</span>`;
+                            const time = new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                            const html = `
+                        <div class="d-flex ${align}">
+                            <div style="max-width: 70%;">
+                                ${senderName}
+                                <div class="p-3 ${bgClass} rounded-0">
+                                    <p class="m-0" style="white-space: pre-wrap;">${msg.content}</p>
+                                </div>
+                                <small class="text-secondary d-block mt-1 ${isMe ? 'text-end' : ''}" style="font-size: 0.7rem;">
+                                    ${time}
+                                </small>
+                            </div>
+                        </div>
+                    `;
+
+                            messagesContainer.insertAdjacentHTML('beforeend', html);
+                            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        });
+                    </script>
+
+                    <% } else { %>
+                        <div class="d-flex flex-column align-items-center justify-content-center h-100 text-secondary">
+                            <div class="border border-2 border-black p-5 text-center">
+                                <h3 class="text-uppercase fw-bold text-black mb-3">Select a conversation</h3>
+                                <p class="m-0">Choose a chat from the list or start a new one.</p>
+                            </div>
+                        </div>
+                        <% } %>
+        </div>
+    </div>
+
+    <style>
+        .hover-bg-light:hover {
+            background-color: var(--off-white);
+        }
+    </style>

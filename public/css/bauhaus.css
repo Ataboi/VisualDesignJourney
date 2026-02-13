@@ -1,0 +1,170 @@
+/* 
+ * VISUALDESIGNJOURNEY
+ * Bauhaus / Swiss Style Design System
+ */
+
+:root {
+    --primary-black: #000000;
+    --acc-white: #FFFFFF;
+    --accent-red: #E63946;
+    --muted-blue: #457B9D;
+    --off-white: #F1FAEE;
+
+    --grid-gutter: 24px;
+    --section-spacing: 96px;
+}
+
+body {
+    background-color: var(--off-white);
+    color: var(--primary-black);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+    /* +1% letter spacing */
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    /* Bold Headings */
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+p,
+li,
+span,
+a {
+    font-weight: 400;
+    /* Regular Body */
+}
+
+a {
+    color: var(--primary-black);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--accent-red);
+}
+
+/* Utilities */
+.bg-black {
+    background-color: var(--primary-black) !important;
+}
+
+.text-black {
+    color: var(--primary-black) !important;
+}
+
+.bg-red {
+    background-color: var(--accent-red) !important;
+}
+
+.text-red {
+    color: var(--accent-red) !important;
+}
+
+.bg-blue {
+    background-color: var(--muted-blue) !important;
+}
+
+.text-blue {
+    color: var(--muted-blue) !important;
+}
+
+.section-spacing {
+    padding-top: var(--section-spacing);
+    padding-bottom: var(--section-spacing);
+}
+
+/* Components */
+.btn {
+    border-radius: 4px;
+    /* Max 4px */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 24px;
+    transition: all 0.2s ease;
+}
+
+.btn-black {
+    background-color: var(--primary-black);
+    color: var(--acc-white);
+    border: 2px solid var(--primary-black);
+}
+
+.btn-black:hover {
+    background-color: var(--acc-white);
+    color: var(--primary-black);
+}
+
+.btn-outline-black {
+    background-color: transparent;
+    color: var(--primary-black);
+    border: 2px solid var(--primary-black);
+}
+
+.btn-outline-black:hover {
+    background-color: var(--primary-black);
+    color: var(--acc-white);
+}
+
+.card {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.form-control {
+    border-radius: 2px;
+    border: 2px solid var(--primary-black);
+    padding: 16px;
+    font-weight: 500;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color: var(--accent-red);
+}
+
+/* Layout */
+.navbar {
+    border-bottom: 2px solid var(--primary-black);
+    padding: 24px 0;
+    background-color: var(--acc-white);
+}
+
+.navbar-brand {
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: -0.04em;
+}
+
+.nav-link {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-left: 24px;
+}
+
+/* Custom Grid / Swiss Style Elements */
+/* .grid-lines { } Removed empty rule */
+
+.hero-text {
+    font-size: 4rem;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+}
+
+.badge {
+    border-radius: 2px;
+    font-weight: 700;
+}

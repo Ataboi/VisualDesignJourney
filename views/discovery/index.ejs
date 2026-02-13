@@ -1,0 +1,62 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <div class="col-12 mb-5">
+            <h1 class="display-4 fw-bold text-uppercase mb-4">Discover Talent</h1>
+
+            <form action="/discovery" method="GET" class="mb-5">
+                <div class="input-group">
+                    <input type="text" class="form-control rounded-0 border-2 border-black p-3" name="q"
+                        placeholder="Search by name, title, or location..." value="<%= searchQuery || '' %>">
+                    <button
+                        class="btn btn-black text-white rounded-0 text-uppercase fw-bold bg-black border-2 border-black"
+                        type="submit">Search</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-12">
+            <div class="row g-4">
+                <% if(designers && designers.length> 0) { %>
+                    <% designers.forEach(designer=> { %>
+                        <div class="col-md-3">
+                            <div class="card border-2 border-black rounded-0 h-100 p-0 text-center">
+                                <div class="p-4 bg-light border-bottom border-black">
+                                    <img src="<%= designer.avatar %>" class="rounded-circle border border-black"
+                                        width="80" height="80">
+                                </div>
+                                <div class="p-4 d-flex flex-column h-100">
+                                    <h4 class="fw-bold text-uppercase mb-1">
+                                        <%= designer.username %>
+                                    </h4>
+                                    <p class="small text-secondary text-uppercase mb-3">
+                                        <%= designer.title %>
+                                    </p>
+
+                                    <div class="mb-3">
+                                        <% if(designer.skills && designer.skills.length> 0) { %>
+                                            <% designer.skills.slice(0, 3).forEach(skill=> { %>
+                                                <span
+                                                    class="badge bg-transparent text-black border border-black rounded-0 p-1 me-1 mb-1"
+                                                    style="font-size: 0.6rem;">
+                                                    <%= skill %>
+                                                </span>
+                                                <% }); %>
+                                                    <% } %>
+                                    </div>
+
+                                    <a href="/user/<%= designer.id %>"
+                                        class="btn btn-block btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black mt-auto">View
+                                        Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div class="col-12 text-center py-5">
+                                    <h3 class="text-uppercase text-secondary">No designers found</h3>
+                                </div>
+                                <% } %>
+            </div>
+        </div>
+    </div>

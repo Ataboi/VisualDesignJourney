@@ -1,0 +1,49 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5 justify-content-center">
+        <div class="col-md-6">
+            <div class="mb-4">
+                <a href="/user/<%= targetUser.id %>" class="text-decoration-none text-black text-uppercase fw-bold">←
+                    Back to Profile</a>
+            </div>
+
+            <div class="p-5 border border-2 border-black bg-white">
+                <h1 class="h3 fw-bold text-uppercase mb-4">Pass Job to <span class="text-red">
+                        <%= targetUser.username %>
+                    </span></h1>
+
+                <% if (typeof error !=='undefined' && error) { %>
+                    <div class="alert alert-danger rounded-0 border-0 mb-4" role="alert">
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <form action="/jobs/pass/<%= targetUser.id %>" method="POST">
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-uppercase small">Opportunity Title</label>
+                                <input type="text" class="form-control rounded-0 border-2 border-black p-3" name="title"
+                                    required placeholder="e.g. Freelance App Design">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-uppercase small">Brief Description</label>
+                                <textarea class="form-control rounded-0 border-2 border-black p-3" name="description"
+                                    rows="4" required placeholder="What's the gig?"></textarea>
+                            </div>
+
+                            <div class="mb-5">
+                                <label class="form-label fw-bold text-uppercase small">Budget Range</label>
+                                <input type="text" class="form-control rounded-0 border-2 border-black p-3"
+                                    name="budget" placeholder="e.g. $2k - $5k">
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit"
+                                    class="btn btn-black text-white rounded-0 py-3 text-uppercase fw-bold bg-black border-2 border-black">
+                                    Pass Opportunity & Start Chat
+                                </button>
+                            </div>
+                        </form>
+            </div>
+        </div>
+    </div>

@@ -1,0 +1,85 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <div class="col-12 mb-5 border-bottom border-black pb-3 d-flex justify-content-between align-items-end">
+            <h1 class="display-4 fw-bold text-uppercase m-0">HQ</h1>
+            <span class="text-uppercase small fw-bold">System Status: <span
+                    class="text-success">Operational</span></span>
+        </div>
+
+        <!-- Signals Section -->
+        <div class="col-md-6 border-end border-black pe-md-5 mb-5 mb-md-0">
+            <h2 class="h4 fw-bold text-uppercase mb-4">Signals (24h)</h2>
+
+            <div class="d-grid gap-4">
+                <div class="border border-2 border-black p-4">
+                    <span class="d-block text-secondary text-uppercase small mb-1">Active Designers</span>
+                    <span class="display-4 fw-bold">
+                        <%= signals.activeDesigners %>
+                    </span>
+                </div>
+
+                <div class="border border-2 border-black p-4">
+                    <span class="d-block text-secondary text-uppercase small mb-1">New Opportunities</span>
+                    <span class="display-4 fw-bold">
+                        <%= signals.newJobs24h %>
+                    </span>
+                </div>
+
+                <div class="border border-2 border-black p-4">
+                    <span class="d-block text-secondary text-uppercase small mb-1">Messages Exchanged</span>
+                    <span class="display-4 fw-bold">
+                        <%= signals.messages24h %>
+                    </span>
+                </div>
+            </div>
+
+            <div class="mt-5 p-4 bg-light border border-black">
+                <h4 class="h6 text-uppercase fw-bold mb-2">Vibe Check</h4>
+                <p class="m-0 text-secondary">
+                    <% if(signals.newJobs24h> 0 && signals.messages24h > 0) { %>
+                        Platform is active. Value is flowing.
+                        <% } else { %>
+                            Quiet day. Consider sharing a job lead.
+                            <% } %>
+                </p>
+            </div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="col-md-6 ps-md-5">
+            <h2 class="h4 fw-bold text-uppercase mb-4">Sponsorships</h2>
+
+            <div class="d-flex flex-column gap-3">
+                <% adPlacements.forEach(ad=> { %>
+                    <div class="d-flex align-items-center justify-content-between border-bottom border-black pb-3">
+                        <div>
+                            <span class="d-block fw-bold text-uppercase">
+                                <%= ad.location.replace('_', ' ' ) %>
+                            </span>
+                            <small class="text-secondary">
+                                <%= ad.enabled ? 'Active' : 'Paused' %>
+                            </small>
+                        </div>
+                        <form action="/admin/ads/toggle/<%= ad.id %>" method="POST">
+                            <button type="submit"
+                                class="btn btn-sm rounded-0 text-uppercase fw-bold border-2 border-black <%= ad.enabled ? 'btn-black' : 'btn-outline-black' %>"
+                                style="width: 80px;">
+                                <%= ad.enabled ? 'ON' : 'OFF' %>
+                            </button>
+                        </form>
+                    </div>
+                    <% }); %>
+            </div>
+
+            <div class="mt-5 pt-5 border-top border-black">
+                <h2 class="h4 fw-bold text-uppercase mb-4">Moderation</h2>
+                <a href="/admin/users"
+                    class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black w-100 py-3 mb-3">Manage
+                    Users</a>
+                <button
+                    class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black w-100 py-3 text-secondary"
+                    disabled>Review Content (Coming Soon)</button>
+            </div>
+        </div>
+    </div>

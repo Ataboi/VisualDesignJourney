@@ -1,0 +1,71 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <div class="col-12 mb-5 border-bottom border-black pb-3 d-flex justify-content-between align-items-center">
+            <h1 class="h3 fw-bold text-uppercase m-0">User Management</h1>
+            <a href="/admin" class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black">Back
+                to HQ</a>
+        </div>
+
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-hover border border-black">
+                    <thead class="bg-black text-white">
+                        <tr>
+                            <th class="text-uppercase rounded-0 p-3">User</th>
+                            <th class="text-uppercase rounded-0 p-3">Role</th>
+                            <th class="text-uppercase rounded-0 p-3">Location</th>
+                            <th class="text-uppercase rounded-0 p-3 text-end">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach(user=> { %>
+                            <tr>
+                                <td class="p-3 align-middle">
+                                    <div class="d-flex align-items-center">
+                                        <img src="<%= user.avatar %>" class="rounded-circle border border-black me-3"
+                                            width="40" height="40">
+                                        <div>
+                                            <span class="d-block fw-bold">
+                                                <%= user.username %>
+                                            </span>
+                                            <small class="text-secondary">
+                                                <%= user.email %>
+                                            </small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="p-3 align-middle text-uppercase">
+                                    <%= user.role %>
+                                </td>
+                                <td class="p-3 align-middle">
+                                    <%= user.location || '-' %>
+                                </td>
+                                <td class="p-3 align-middle text-end">
+                                    <form action="/admin/user/toggle/<%= user.id %>" method="POST"
+                                        style="display: inline;">
+                                        <button type="submit"
+                                            class="btn btn-sm rounded-0 text-uppercase fw-bold border-2 border-black <%= user.role === 'suspended' ? 'btn-black' : 'btn-outline-red' %>">
+                                            <%= user.role==='suspended' ? 'Restore' : 'Suspend' %>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .btn-outline-red {
+            color: var(--accent-red);
+            border-color: var(--accent-red);
+        }
+
+        .btn-outline-red:hover {
+            background-color: var(--accent-red);
+            color: white;
+        }
+    </style>

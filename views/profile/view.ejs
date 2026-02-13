@@ -1,0 +1,98 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <!-- Sidebar / ID Card -->
+        <div class="col-md-4 border-end border-black" style="min-height: 80vh;">
+            <div class="position-sticky top-0 pt-4">
+                <div class="mb-4">
+                    <img src="<%= profileUser.avatar %>" alt="Avatar" class="img-fluid border border-2 border-black"
+                        style="width: 150px; height: 150px; object-fit: cover;">
+                </div>
+
+                <h1 class="display-5 fw-bold text-uppercase mb-0">
+                    <%= profileUser.username %>
+                </h1>
+                <h4 class="text-secondary text-uppercase mb-4">
+                    <%= profileUser.title %>
+                </h4>
+
+                <div class="mb-4">
+                    <p class="lead">
+                        <%= profileUser.bio || 'No bio yet.' %>
+                    </p>
+                    <div class="text-uppercase small mt-3">
+                        <strong>Location:</strong>
+                        <%= profileUser.location || 'Unknown' %>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <% if(profileUser.skills && profileUser.skills.length> 0) { %>
+                        <% profileUser.skills.forEach(skill=> { %>
+                            <span class="badge bg-black text-white rounded-0 p-2 me-1 mb-1 text-uppercase">
+                                <%= skill %>
+                            </span>
+                            <% }); %>
+                                <% } %>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <% if(isOwner) { %>
+                        <a href="/profile/edit"
+                            class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black">Edit
+                            Profile</a>
+                        <a href="/portfolio/upload"
+                            class="btn btn-black text-white rounded-0 text-uppercase fw-bold border-2 border-black bg-black">Upload
+                            Project</a>
+                        <a href="/dashboard" class="btn btn-link text-black text-uppercase">← Back to Dashboard</a>
+                        <% } else { %>
+                            <a href="/chat/start/<%= profileUser.id %>"
+                                class="btn btn-black text-white rounded-0 text-uppercase fw-bold border-2 border-black bg-black mb-2">Message</a>
+                            <a href="/jobs/pass/<%= profileUser.id %>"
+                                class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black">Pass
+                                Job</a>
+                            <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Grid -->
+        <div class="col-md-8 pt-4 ps-md-5">
+            <h2 class="text-uppercase fw-bold mb-5 border-bottom border-black pb-2">Portfolio</h2>
+
+            <div class="row g-4">
+                <% if(profileUser.projects && profileUser.projects.length> 0) { %>
+                    <% profileUser.projects.forEach(item=> { %>
+                        <div class="col-md-6 mb-4">
+                            <a href="/project/<%= item.id %>" class="text-decoration-none text-black">
+                                <div class="project-card">
+                                    <div class="ratio ratio-4x3 border border-2 border-black mb-2">
+                                        <img src="<%= (item.images && item.images.length > 0) ? item.images[0] : 'https://via.placeholder.com/400x300' %>"
+                                            class="img-fluid" style="object-fit: cover;" alt="<%= item.title %>">
+                                    </div>
+                                    <h5 class="fw-bold text-uppercase mb-1">
+                                        <%= item.title %>
+                                    </h5>
+                                    <small class="text-secondary">
+                                        <%= item.tags ? item.tags.join(', ') : '' %></small>
+                                </div>
+                            </a>
+                        </div>
+                        <% }); %>
+                            <% } else { %>
+                                <div class="col-12">
+                                    <p class="text-muted">No projects uploaded yet.</p>
+                                </div>
+                                <% } %>
+            </div>
+
+            <!-- Profile Footer -->
+            <div class="mt-5">
+                <!-- Ads -->
+                <%- include(' ../partials/ads/placement', { location: 'profile_footer' , ads: ads }) %>
+
+                                            <!-- Editorial Block -->
+                                            <%- include('../partials/discovery/opportunity', { user: profileUser }) %>
+                                </div>
+                        </div>
+            </div>

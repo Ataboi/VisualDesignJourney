@@ -1,0 +1,120 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5" style="height: calc(100vh - 100px);">
+        <div class="col-md-3 border-end border-black d-none d-md-block">
+            <div class="mb-4">
+                <a href="/chat" class="text-decoration-none text-black text-uppercase fw-bold">← Back to Inbox</a>
+            </div>
+            <!-- Simplified sidebar for room view -->
+            <h4 class="text-uppercase fw-bold mb-3">Chatting with</h4>
+            <div class="d-flex align-items-center mb-3">
+                <img src="<%= otherUser.avatar %>" class="rounded-circle me-3 border border-black" width="50"
+                    height="50">
+                <div>
+                    <h5 class="m-0 fw-bold text-uppercase">
+                        <%= otherUser.username %>
+                    </h5>
+                    <small class="text-secondary">
+                        <%= otherUser.title %>
+                    </small>
+                </div>
+            </div>
+            <a href="/user/<%= otherUser.id %>"
+                class="btn btn-sm btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black w-100">View
+                Profile</a>
+        </div>
+
+        <div class="col-md-9 d-flex flex-column h-100">
+            <!-- Chat Header Mobile -->
+            <div
+                class="d-md-none border-bottom border-black pb-2 mb-2 d-flex align-items-center justify-content-between">
+                <a href="/chat" class="text-black fw-bold">←</a>
+                <span class="text-uppercase fw-bold">
+                    <%= otherUser.username %>
+                </span>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="messages"
+                class="flex-grow-1 overflow-auto p-3 mb-3 d-flex flex-column bg-light border border-black"
+                style="scroll-behavior: smooth;">
+                <% messages.forEach(msg=> { %>
+                    <div class="message mb-3 p-3 border border-black rounded-0 <%= msg.senderId === currentUserId ? 'align-self-end bg-black text-white' : 'align-self-start bg-white text-black' %>"
+                        style="max-width: 70%;">
+                        <p class="mb-0">
+                            <%= msg.content %>
+                        </p>
+                        <small
+                            class="<%= msg.senderId === currentUserId ? 'text-white-50' : 'text-muted' %> d-block mt-1"
+                            style="font-size: 0.70rem;">
+                            <%= msg.createdAt.toLocaleTimeString([], {hour: '2-digit' , minute:'2-digit'}) %>
+                        </small>
+                    </div>
+                    <% }); %>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-2 border-top border-black">
+                <form id="chatForm" class="d-flex">
+                    <input type="text" id="messageInput" class="form-control rounded-0 border-2 border-black p-3 me-2"
+                        placeholder="Type a message..." autocomplete="off">
+                    <button type="submit"
+                        class="btn btn-black text-white rounded-0 text-uppercase fw-bold bg-black border-2 border-black px-4">Send</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const currentUserId = <%= currentUserId %>;
+        const otherUserId = <%= otherUser.id %>;
+        const messagesDiv = document.getElementById('messages');
+        const chatForm = document.getElementById('chatForm');
+        const messageInput = document.getElementById('messageInput');
+
+        // Join room
+        const roomId = [currentUserId, otherUserId].sort().join('-');
+        socket.emit('join_room', roomId);
+
+        // Scroll to bottom
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const content = messageInput.value;
+            if (content.trim()) {
+                socket.emit('send_message', {
+                    senderId: currentUserId,
+                    receiverId: otherUserId,
+                    content: content,
+                    roomId: roomId
+                });
+
+                // Optimistic UI update
+                appendMessage(content, true);
+                messageInput.value = '';
+            }
+        });
+
+        socket.on('receive_message', (data) => {
+            if (data.senderId === otherUserId) {
+                appendMessage(data.content, false);
+            }
+        });
+
+        function appendMessage(content, isSelf) {
+            const div = document.createElement('div');
+            div.className = `message mb-3 p-3 border border-black rounded-0 ${isSelf ? 'align-self-end bg-black text-white' : 'align-self-start bg-white text-black'}`;
+            div.style.maxWidth = '70%';
+            div.innerHTML = `
+            <p class="mb-0">${content}</p>
+            <small class="${isSelf ? 'text-white-50' : 'text-muted'} d-block mt-1" style="font-size: 0.70rem;">
+                ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            </small>
+        `;
+            messagesDiv.appendChild(div);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+    </script>

@@ -1,0 +1,50 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5 justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex justify-content-between align-items-center mb-5 border-bottom border-black pb-3">
+                <h2 class="text-uppercase fw-bold m-0">Post an Opportunity</h2>
+                <a href="/jobs"
+                    class="btn btn-outline-black rounded-0 text-uppercase fw-bold border-2 border-black">Cancel</a>
+            </div>
+
+            <% if (typeof error !=='undefined' && error) { %>
+                <div class="alert alert-danger rounded-0 border-0" role="alert">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="/jobs/create" method="POST">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-uppercase small">Job Title</label>
+                            <input type="text" class="form-control rounded-0 border-2 border-black p-3" name="title"
+                                required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-uppercase small">Description & Requirements</label>
+                            <textarea class="form-control rounded-0 border-2 border-black p-3 text-secondary"
+                                name="description" rows="6" required></textarea>
+                        </div>
+
+                        <div class="row mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-uppercase small">Budget Range</label>
+                                <input type="text" class="form-control rounded-0 border-2 border-black p-3"
+                                    name="budget" placeholder="e.g. $2000 - $4000">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold text-uppercase small">Contact Email (Optional)</label>
+                                <input type="email" class="form-control rounded-0 border-2 border-black p-3"
+                                    name="contact_email" placeholder="client@example.com">
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit"
+                                class="btn btn-black text-white rounded-0 py-3 text-uppercase fw-bold bg-black border-2 border-black">Publish
+                                Job</button>
+                        </div>
+                    </form>
+        </div>
+    </div>

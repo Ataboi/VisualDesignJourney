@@ -1,0 +1,52 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <div class="col-12 mb-4">
+            <a href="/profile" class="text-decoration-none text-black text-uppercase fw-bold">← Back to Profile</a>
+        </div>
+
+        <div class="col-md-8">
+            <div class="border border-2 border-black p-2 mb-4">
+                <img src="<%= (project.images && project.images.length > 0) ? project.images[0] : 'https://via.placeholder.com/800x600' %>"
+                    class="img-fluid w-100" alt="<%= project.title %>">
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="position-sticky top-0 pt-2">
+                <h1 class="display-6 fw-bold text-uppercase mb-3">
+                    <%= project.title %>
+                </h1>
+
+                <div class="d-flex align-items-center mb-4 border-bottom border-black pb-3">
+                    <img src="<%= project.designer.avatar %>" class="rounded-circle me-2 border border-black" width="40"
+                        height="40">
+                    <a href="/user/<%= project.designer.id %>"
+                        class="text-black text-decoration-none fw-bold text-uppercase">
+                        <%= project.designer.username %>
+                    </a>
+                </div>
+
+                <p class="lead mb-4">
+                    <%= project.description %>
+                </p>
+
+                <div class="mb-4">
+                    <% if(project.tags && project.tags.length> 0) { %>
+                        <% project.tags.forEach(tag=> { %>
+                            <span
+                                class="badge bg-light text-black border border-black rounded-0 p-2 me-1 mb-1 text-uppercase">
+                                <%= tag %>
+                            </span>
+                            <% }); %>
+                                <% } %>
+                </div>
+
+                <div class="d-grid">
+                    <a href="/chat/<%= project.designer.id %>"
+                        class="btn btn-black text-white rounded-0 text-uppercase fw-bold border-2 border-black bg-black">Contact
+                        Designer</a>
+                </div>
+            </div>
+        </div>
+    </div>

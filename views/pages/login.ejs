@@ -1,0 +1,40 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row align-items-center" style="min-height: 100vh;">
+        <div class="col-md-6 grid-guide d-none d-md-flex align-items-center justify-content-center bg-black text-white">
+            <h1 class="display-1 fw-bold text-uppercase" style="transform: rotate(-90deg);">Login</h1>
+        </div>
+        <div class="col-md-6 p-5">
+            <div class="login-form-container" style="max-width: 400px; margin: 0 auto;">
+                <h2 class="mb-4 text-uppercase fw-bold">Member Access</h2>
+
+                <% if (typeof error !=='undefined' && error) { %>
+                    <div class="alert alert-danger rounded-0 border-0" role="alert">
+                        <%= error %>
+                    </div>
+                    <% } %>
+
+                        <form action="/login" method="POST">
+                            <div class="mb-3">
+                                <label for="email" class="form-label fw-bold text-uppercase"
+                                    style="font-size: 0.8rem;">Email Address</label>
+                                <input type="email" class="form-control rounded-0 border-2 border-black p-3" id="email"
+                                    name="email" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="password" class="form-label fw-bold text-uppercase"
+                                    style="font-size: 0.8rem;">Password</label>
+                                <input type="password" class="form-control rounded-0 border-2 border-black p-3"
+                                    id="password" name="password" required>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-dark rounded-0 py-3 text-uppercase fw-bold">Sign
+                                    In</button>
+                                <a href="/register"
+                                    class="btn btn-outline-dark rounded-0 py-3 text-uppercase fw-bold">Create
+                                    Account</a>
+                            </div>
+                        </form>
+            </div>
+        </div>
+    </div>

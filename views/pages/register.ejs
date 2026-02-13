@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %> | VisualDesignJourney
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/bauhaus.css">
+</head>
+
+<body>
+    <%- include('../partials/navbar') %>
+
+        <div class="container-fluid" style="padding-top: 100px;">
+            <div class="row min-vh-75 align-items-center justify-content-center">
+                <div class="col-md-6 text-center">
+                    <div class="mb-5">
+                        <div class="ratio ratio-1x1 bg-black rounded-circle mx-auto" style="width: 80px;"></div>
+                    </div>
+
+                    <h1 class="display-4 fw-bold text-uppercase mb-4">Private Community</h1>
+
+                    <p class="lead mb-5 px-md-5">
+                        Registration is currently by invitation only.<br>
+                        We are slowly opening our doors to ensure the quality of the network.
+                    </p>
+
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="mailto:access@visualdesignjourney.com?subject=Request%20Invitation"
+                            class="btn btn-black btn-lg rounded-0 text-uppercase fw-bold border-2 border-black bg-black text-white px-5 py-3">Request
+                            Invite</a>
+                    </div>
+
+                    <p class="mt-5 small text-secondary text-uppercase">Have an invite code? <a href="#"
+                            class="text-black fw-bold">Redeem here</a></p>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

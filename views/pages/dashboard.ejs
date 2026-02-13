@@ -1,0 +1,115 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row min-vh-100">
+        <!-- Sidebar / Micro Discovery -->
+        <div class="col-md-3 border-end border-black bg-light p-0 d-flex flex-column">
+            <div class="p-4 border-bottom border-black">
+                <h1 class="h5 fw-bold text-uppercase m-0">Gravity Reference</h1>
+            </div>
+
+            <div class="p-4 flex-grow-1">
+                <!-- Navigation -->
+                <nav class="mb-5">
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="/dashboard"
+                                class="text-black text-uppercase fw-bold text-decoration-none">Dashboard</a></li>
+                        <li><a href="/jobs" class="text-secondary text-uppercase text-decoration-none hover-black">Job
+                                Board</a></li>
+                        <li><a href="/chat"
+                                class="text-secondary text-uppercase text-decoration-none hover-black">Messages</a></li>
+                        <li><a href="/profile" class="text-secondary text-uppercase text-decoration-none hover-black">My
+                                Profile</a></li>
+                    </ul>
+                </nav>
+
+                <!-- Micro Discovery: Quiet Signals -->
+                <div class="mb-5">
+                    <span class="d-block text-secondary text-uppercase small mb-3"
+                        style="font-size: 0.7rem; letter-spacing: 0.1em;">Recently Active</span>
+                    <% if(signals.recentActivity && signals.recentActivity.length> 0) { %>
+                        <ul class="list-unstyled d-flex flex-column gap-3">
+                            <% signals.recentActivity.forEach(user=> { %>
+                                <li>
+                                    <a href="/user/<%= user.id %>"
+                                        class="text-decoration-none text-black d-flex align-items-center gap-2">
+                                        <div class="bg-black rounded-circle" style="width: 8px; height: 8px;"></div>
+                                        <span class="text-uppercase small">
+                                            <%= user.username %>
+                                        </span>
+                                    </a>
+                                </li>
+                                <% }); %>
+                        </ul>
+                        <% } else { %>
+                            <p class="small text-secondary">It's quiet today.</p>
+                            <% } %>
+                </div>
+
+                <div class="mb-5">
+                    <span class="d-block text-secondary text-uppercase small mb-3"
+                        style="font-size: 0.7rem; letter-spacing: 0.1em;">Passing Work</span>
+                    <% if(signals.jobPassers && signals.jobPassers.length> 0) { %>
+                        <ul class="list-unstyled d-flex flex-column gap-3">
+                            <% signals.jobPassers.forEach(user=> { %>
+                                <li>
+                                    <a href="/user/<%= user.id %>"
+                                        class="text-decoration-none text-black d-flex align-items-center gap-2">
+                                        <span class="text-uppercase small">
+                                            <%= user.username %>
+                                        </span>
+                                    </a>
+                                </li>
+                                <% }); %>
+                        </ul>
+                        <% } else { %>
+                            <p class="small text-secondary">No recent passes.</p>
+                            <% } %>
+                </div>
+            </div>
+
+            <div class="p-4 border-top border-black">
+                <a href="/logout" class="text-danger text-uppercase small text-decoration-none fw-bold">Logout</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 p-0 bg-white">
+            <div class="p-5 border-bottom border-black">
+                <h2 class="display-4 fw-bold text-uppercase m-0">Welcome Back,<br>
+                    <%= user.username %>
+                </h2>
+            </div>
+
+            <!-- Editorial Block: Quiet Work -->
+            <div class="px-5 pt-5 pb-0">
+                <%- include('../partials/discovery/quiet_work', { signals: signals }) %>
+            </div>
+
+            <div class="row g-0">
+                <div class="col-md-6 border-end border-black border-bottom p-5 hover-bg-light">
+                    <a href="/jobs"
+                        class="text-decoration-none text-black h-100 d-flex flex-column justify-content-between">
+                        <h3 class="h4 fw-bold text-uppercase mb-4">Opportunities</h3>
+                        <p class="m-0 text-secondary">View the latest job leads passed by the community.</p>
+                    </a>
+                </div>
+                <div class="col-md-6 border-bottom p-5 hover-bg-light">
+                    <a href="/chat"
+                        class="text-decoration-none text-black h-100 d-flex flex-column justify-content-between">
+                        <h3 class="h4 fw-bold text-uppercase mb-4">Messages</h3>
+                        <p class="m-0 text-secondary">Check your active conversations and potential leads.</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .hover-black:hover {
+            color: black !important;
+        }
+
+        .hover-bg-light:hover {
+            background-color: var(--off-white);
+        }
+    </style>

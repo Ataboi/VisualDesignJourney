@@ -1,0 +1,55 @@
+<%- include('../layouts/main', {body: '' }) %>
+
+    <div class="row pt-5">
+        <div class="col-12 mb-5 d-flex justify-content-between align-items-center border-bottom border-black pb-3">
+            <h1 class="display-4 fw-bold text-uppercase m-0">Job Board</h1>
+            <a href="/jobs/create"
+                class="btn btn-black text-white rounded-0 text-uppercase fw-bold bg-black border-2 border-black">Post a
+                Job</a>
+        </div>
+
+        <div class="col-md-9 mx-auto">
+            <!-- Feed Ad -->
+            <%- include('../partials/ads/placement', { location: 'feed_interstitial' , ads: ads }) %>
+
+                <!-- Editorial Block: Conversation -->
+                <%- include('../partials/discovery/conversation') %>
+
+                    <% if(jobs && jobs.length> 0) { %>
+                        <% jobs.forEach(job=> { %>
+                            <div class="card border-2 border-black rounded-0 mb-4 p-4">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h3 class="text-uppercase fw-bold mb-1"><a href="/jobs/<%= job.id %>"
+                                                class="text-black text-decoration-none">
+                                                <%= job.title %>
+                                            </a></h3>
+                                        <div class="text-secondary small text-uppercase mb-3">
+                                            Posted by <span class="fw-bold text-black">
+                                                <%= job.sender.username %>
+                                            </span> • <%= job.createdAt.toDateString() %>
+                                        </div>
+                                        <p class="mb-0 text-truncate" style="max-width: 600px;">
+                                            <%= job.description %>
+                                        </p>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="d-block fw-bold text-uppercase mb-2">
+                                            <%= job.budget_range || 'Negotiable' %>
+                                        </span>
+                                        <span
+                                            class="badge border border-black text-black rounded-0 text-uppercase bg-transparent">
+                                            <%= job.status %>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <% }); %>
+                                <% } else { %>
+                                    <div class="text-center py-5 border border-2 border-black border-dashed">
+                                        <h3 class="text-uppercase text-secondary">No active job listings</h3>
+                                        <p>Be the first to share an opportunity with the community.</p>
+                                    </div>
+                                    <% } %>
+        </div>
+    </div>

@@ -1,0 +1,23 @@
+<div class="editorial-block mb-5 p-4 bg-light border border-black">
+    <h4 class="h6 text-uppercase fw-bold mb-3" style="letter-spacing: 0.1em;">Quiet Work</h4>
+    <p class="mb-4 text-secondary small">Designers focusing on craft this week.</p>
+
+    <% if(signals.quietWork && signals.quietWork.length> 0) { %>
+        <div class="row g-4">
+            <% signals.quietWork.forEach(user=> { %>
+                <div class="col-md-6">
+                    <a href="/user/<%= user.id %>" class="text-decoration-none text-black">
+                        <span class="d-block fw-bold text-uppercase">
+                            <%= user.username %>
+                        </span>
+                        <span class="d-block text-secondary small">
+                            <%= user.title || 'Designer' %>
+                        </span>
+                    </a>
+                </div>
+                <% }); %>
+        </div>
+        <% } else { %>
+            <p class="text-secondary small fst-italic">No signals detected yet.</p>
+            <% } %>
+</div>
